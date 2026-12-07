@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ARIABELA: Music Maze ✨😈</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Titan+One&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-aqua-light: #a5eef0;
+      --bg-aqua-mid: #71dce0;
+      --bg-aqua-deep: #48c2c7;
+      --pink-pop: #ff2e93;
+      --pink-soft: #ff8ec7;
+      --red-devil: #e60026;
+      --red-gem: #b8001f;
+      --cream-white: #fff9fc;
+      --ink-dark: #1f0915;
+      --gold-sparkle: #ffe66d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Fredoka', sans-serif;
+      min-height: 100dvh;
+      height: 100dvh;
+      background: radial-gradient(circle at 20% 15%, #c9f8f9 0%, var(--bg-aqua-light) 35%, var(--bg-aqua-mid) 75%, var(--bg-aqua-deep) 100%);
+      color: var(--ink-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 8px 10px 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Destellos flotantes de fondo inspirados en la portada */
+    .sparkles-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      opacity: 0.75;
+      animation: twinkle 3.2s infinite ease-in-out;
+    }
+
+    .sparkle::before, .sparkle::after {
+      content: '';
+      position: absolute;
+      background: radial-gradient(circle, #ffffff 15%, rgba(255,255,255,0) 72%);
+      border-radius: 50%;
+    }
+    .sparkle::before {
+      width: 100%;
+      height: 22%;
+      top: 39%;
+      left: 0;
+    }
+    .sparkle::after {
+      width: 22%;
+      height: 100%;
+      top: 0;
+      left: 39%;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.6) rotate(0deg); opacity: 0.35; }
+      50% { transform: scale(1.25) rotate(25deg); opacity: 0.95; }
+    }
+
+    /* Tipografía estilo Sticker Pop ("Pilates" de la foto) */
+    .sticker-title {
+      font-family: 'Titan One', cursive;
+      color: #ffffff;
+      letter-spacing: 1px;
+      -webkit-text-stroke: 2.5px var(--ink-dark);
+      paint-order: stroke fill;
+      text-shadow:
+        0 3px 0 var(--ink-dark),
+        0 6px 0 var(--pink-pop),
+        0 8px 16px rgba(230, 0, 38, 0.35);
+    }
+
+    /* Header & HUD */
+    header {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1460px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      border: 3px solid var(--ink-dark);
+      border-radius: 24px;
+      padding: 7px 14px;
+      box-shadow: 0 5px 0 var(--pink-pop), 0 10px 20px rgba(31, 9, 21, 0.14);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mini-avatar-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 3px solid var(--ink-dark);
+      box-shadow: 0 3px 0 var(--pink-pop);
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--pink-pop), var(--red-devil));
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .mini-avatar-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+
+    .title-group h1 {
+      font-size: clamp(1.2rem, 3vw, 1.75rem);
+      line-height: 1.05;
+    }
+
+    .title-group p {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #6b143b;
+    }
+
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Contador de Fresitas en la parte superior */
+    .strawberry-counter-pill {
+      position: relative;
+      background: linear-gradient(135deg, #fff0f7 0%, #ffd1e8 100%);
+      border: 3px solid var(--ink-dark);
+      border-radius: 999px;
+      padding: 4px 14px 4px 8px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--red-devil);
+      box-shadow: 0 3px 0 var(--pink-pop);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .strawberry-counter-pill.bump {
+      transform: scale(1.16) rotate(-2deg);
+    }
+
+    .strawberry-icon-wrap {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 3px rgba(230, 0, 38, 0.4));
+    }
+
+    .strawberry-icon-wrap canvas {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .strawberry-plus-one {
+      position: absolute;
+      top: -16px;
+      right: 10px;
+      background: var(--red-devil);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 2px solid var(--ink-dark);
+      pointer-events: none;
+      animation: floatPlusOne 0.95s ease-out forwards;
+      z-index: 20;
+    }
+
+    @keyframes floatPlusOne {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      40% { opacity: 1; transform: translateY(-14px) scale(1.15); }
+      100% { opacity: 0; transform: translateY(-28px) scale(0.95); }
+    }
+
+    .pill-counter {
+      background: linear-gradient(135deg, #fff 0%, #ffe3f1 100%);
+      border: 2.5px solid var(--ink-dark);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--ink-dark);
+      box-shadow: 0 3px 0 var(--ink-dark);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-pop {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 2.5px solid var(--ink-dark);
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+      background: linear-gradient(180deg, #ff5ca8 0%, var(--pink-pop) 100%);
+      color: #fff;
+      box-shadow: 0 3px 0 var(--ink-dark);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-pop:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-pop:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink-dark);
+    }
+
+    .btn-pop.secondary {
+      background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%);
+      color: var(--ink-dark);
+    }
+
+    /* Layout Panorámico: Laberinto Grande + Panel Lateral de Redes Sociales */
+    .workspace-grid {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1460px;
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 255px;
+      gap: 12px;
+      align-items: stretch;
+      margin: 8px 0;
+      overflow: hidden;
+    }
+
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Contenedor Principal */
+    main {
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Panel Lateral de Redes Sociales de Ariabela */
+    .socials-sidebar {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      border: 3px solid var(--ink-dark);
+      border-radius: 26px;
+      padding: 12px 12px;
+      box-shadow: 0 6px 0 var(--pink-pop), 0 12px 24px rgba(31, 9, 21, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 0;
+      gap: 10px;
+    }
+
+    .artist-spotlight-card {
+      width: 100%;
+      background: linear-gradient(160deg, #a5eef0 0%, #ff8ec7 100%);
+      border: 3px solid var(--ink-dark);
+      border-radius: 20px;
+      padding: 10px;
+      text-align: center;
+      box-shadow: 0 4px 0 var(--ink-dark);
+    }
+
+    .artist-portrait-frame {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 8px;
+      border-radius: 22px;
+      border: 3px solid var(--ink-dark);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 4px 0 var(--red-devil);
+    }
+
+    .artist-portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+    }
+
+    .artist-spotlight-card h3 {
+      font-family: 'Titan One', cursive;
+      font-size: 1.15rem;
+      color: #fff;
+      -webkit-text-stroke: 1.5px var(--ink-dark);
+      paint-order: stroke fill;
+      letter-spacing: 0.5px;
+    }
+
+    .artist-spotlight-card p {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-top: 2px;
+    }
+
+    .socials-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .socials-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .social-link-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 16px;
+      border: 2.5px solid var(--ink-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: #fff;
+      box-shadow: 0 4px 0 var(--ink-dark);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .social-link-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+    }
+
+    .social-link-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink-dark);
+    }
+
+    .social-link-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .social-spotify { background: linear-gradient(135deg, #1ed760 0%, #159c44 100%); }
+    .social-instagram { background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%); }
+    .social-youtube { background: linear-gradient(135deg, #ff1e1e 0%, #b8001f 100%); }
+    .social-x { background: linear-gradient(135deg, #2b2d42 0%, #0b090a 100%); }
+
+    .social-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+      text-align: left;
+    }
+
+    .social-meta small {
+      font-size: 0.62rem;
+      opacity: 0.9;
+      font-weight: 600;
+    }
+
+    /* Reproductor "Now Playing" */
+    .now-playing-bar {
+      width: 100%;
+      background: linear-gradient(90deg, #240717 0%, #4a0d2d 55%, #240717 100%);
+      color: #fff;
+      border: 3px solid var(--ink-dark);
+      border-radius: 18px;
+      padding: 6px 12px;
+      box-shadow: 0 4px 0 var(--pink-pop);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 52px;
+    }
+
+    .np-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .np-cover-thumb {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 2px solid #fff;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      background: linear-gradient(135deg, var(--pink-pop), var(--red-devil));
+      box-shadow: 0 0 10px rgba(255, 46, 147, 0.7);
+      overflow: hidden;
+    }
+
+    .np-cover-thumb canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .np-cover-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .np-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .np-tag {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #ff94ca;
+      font-weight: 700;
+    }
+
+    .np-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #fff;
+    }
+
+    .np-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Reproductor Mini Oficial de YouTube visible e interactivo */
+    .yt-player-drawer {
+      width: 100%;
+      background: rgba(24, 5, 15, 0.94);
+      border: 3px solid var(--ink-dark);
+      border-radius: 18px;
+      padding: 6px 10px;
+      box-shadow: 0 4px 0 var(--pink-pop);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #fff;
+    }
+
+    .yt-embed-frame {
+      width: 124px;
+      height: 70px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--pink-pop);
+      background: #000;
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: 0 0 12px rgba(255, 46, 147, 0.45);
+    }
+
+    .yt-embed-frame #ytPlayerMount,
+    .yt-embed-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .yt-controls-panel {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .yt-status-line {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #ffd1e8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .yt-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-yt-mini {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid #ff94ca;
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.18s, transform 0.1s;
+    }
+
+    .btn-yt-mini:hover {
+      background: var(--pink-pop);
+    }
+
+    .btn-yt-mini:active {
+      transform: scale(0.96);
+    }
+
+    .btn-yt-mini.yt-ext {
+      background: var(--red-devil);
+      border-color: #fff;
+    }
+
+    @media (max-width: 480px) {
+      .yt-embed-frame {
+        width: 120px;
+        height: 68px;
+      }
+    }
+
+    /* Barras de ecualizador animadas */
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 22px;
+      padding: 0 4px;
+    }
+
+    .eq-bar {
+      width: 4px;
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(to top, var(--pink-pop), #89f7fe);
+      transition: height 0.15s ease;
+    }
+
+    .eq-bars.playing .eq-bar {
+      animation: eqBounce 0.55s infinite ease-in-out alternate;
+    }
+    .eq-bars.playing .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+    .eq-bars.playing .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+    .eq-bars.playing .eq-bar:nth-child(4) { animation-delay: 0.1s; }
+    .eq-bars.playing .eq-bar:nth-child(5) { animation-delay: 0.25s; }
+
+    @keyframes eqBounce {
+      0% { height: 5px; }
+      100% { height: 22px; }
+    }
+
+    .btn-upload-mp3 {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1.5px solid #ff94ca;
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-upload-mp3:hover {
+      background: var(--pink-pop);
+    }
+
+    /* Marco del Canvas del Laberinto (Más grande y panorámico 17x13) */
+    .maze-stage {
+      position: relative;
+      width: 100%;
+      max-width: none;
+      flex: 1;
+      min-height: 290px;
+      height: min(45vh, 450px);
+      aspect-ratio: auto;
+      background: linear-gradient(145deg, #e5fcfd 0%, #baf4f6 100%);
+      border: 4px solid var(--ink-dark);
+      border-radius: 24px;
+      padding: 6px;
+      box-shadow:
+        0 6px 0 var(--ink-dark),
+        0 10px 0 var(--pink-pop),
+        0 16px 24px rgba(31, 9, 21, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    canvas#mazeCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      display: block;
+      background: radial-gradient(circle at center, #f4feff 0%, #ccf6f8 100%);
+    }
+
+    /* Toast flotante dentro del laberinto al recoger portada */
+    .song-popup-toast {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px) scale(0.9);
+      background: #ffffff;
+      border: 3px solid var(--ink-dark);
+      border-radius: 18px;
+      padding: 7px 14px;
+      box-shadow: 0 5px 0 var(--pink-pop), 0 10px 20px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 10;
+      white-space: nowrap;
+    }
+
+    .song-popup-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .toast-badge {
+      background: var(--red-devil);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink-dark);
+    }
+
+    .toast-text {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink-dark);
+    }
+
+    /* Controles táctiles (D-Pad Y2K) */
+    .touch-controls {
+      display: none;
+      grid-template-columns: repeat(3, 50px);
+      grid-template-rows: repeat(2, 46px);
+      gap: 6px;
+      justify-content: center;
+      margin-top: 0;
+      flex-shrink: 0;
+    }
+
+    .dpad-btn {
+      background: linear-gradient(180deg, #ffffff 0%, #ffd6eb 100%);
+      border: 3px solid var(--ink-dark);
+      border-radius: 16px;
+      box-shadow: 0 4px 0 var(--pink-pop);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.08s, box-shadow 0.08s;
+    }
+
+    .dpad-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--pink-pop);
+      background: #ff94ca;
+    }
+
+    .dpad-up { grid-column: 2; grid-row: 1; }
+    .dpad-left { grid-column: 1; grid-row: 2; }
+    .dpad-down { grid-column: 2; grid-row: 2; }
+    .dpad-right { grid-column: 3; grid-row: 2; }
+
+    /* Galería inferior de las 7 canciones */
+    .discography-dock {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1460px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      border: 3px solid var(--ink-dark);
+      border-radius: 20px;
+      padding: 8px 12px;
+      box-shadow: 0 4px 0 var(--ink-dark);
+      overflow: hidden;
+    }
+
+    .dock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #5c1133;
+    }
+
+    .covers-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 620px) {
+      .covers-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .cover-card {
+      background: #fff;
+      border: 2.5px solid var(--ink-dark);
+      border-radius: 14px;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.25s;
+      position: relative;
+      box-shadow: 0 3px 0 rgba(31, 9, 21, 0.25);
+    }
+
+    .cover-card.locked {
+      filter: grayscale(0.85) opacity(0.6);
+      background: #e9f5f6;
+    }
+
+    .cover-card.unlocked {
+      box-shadow: 0 4px 0 var(--pink-pop);
+    }
+
+    .cover-card.active-song {
+      transform: translateY(-4px) scale(1.04);
+      border-color: var(--red-devil);
+      box-shadow: 0 5px 0 var(--red-devil), 0 0 14px rgba(255, 46, 147, 0.65);
+      background: #fff0f7;
+    }
+
+    .cover-art-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1.5px solid var(--ink-dark);
+      margin-bottom: 3px;
+      position: relative;
+    }
+
+    .cover-art-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .cover-art-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(31, 9, 21, 0.45);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .cover-card.unlocked .lock-overlay {
+      display: none;
+    }
+
+    .cover-name {
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink-dark);
+      word-break: break-word;
+    }
+
+    .cover-year {
+      font-size: 0.55rem;
+      font-weight: 600;
+      color: var(--pink-pop);
+    }
+
+    /* Modales (Inicio y Victoria) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 9, 21, 0.62);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-card {
+      background: radial-gradient(circle at top, #ffffff 0%, #ffe6f3 100%);
+      border: 4px solid var(--ink-dark);
+      border-radius: 28px;
+      max-width: 430px;
+      width: 100%;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 8px 0 var(--pink-pop), 0 20px 40px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-avatar {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      border: 4px solid var(--ink-dark);
+      box-shadow: 0 5px 0 var(--red-devil);
+      overflow: hidden;
+      position: relative;
+      background: var(--pink-pop);
+    }
+
+    .modal-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+
+    .modal-card h2 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: #421128;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .btn-start-big {
+      font-family: 'Titan One', cursive;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      border: 3px solid var(--ink-dark);
+      background: linear-gradient(180deg, #ff479e 0%, var(--red-devil) 100%);
+      color: #fff;
+      -webkit-text-stroke: 1px var(--ink-dark);
+      paint-order: stroke fill;
+      box-shadow: 0 5px 0 var(--ink-dark);
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .btn-start-big:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--ink-dark);
+    }
+
+    /* Confeti de corazones */
+    .confetti-piece {
+      position: fixed;
+      top: -30px;
+      font-size: 1.4rem;
+      z-index: 60;
+      pointer-events: none;
+      animation: fallConfetti linear forwards;
+    }
+
+    @keyframes fallConfetti {
+      to {
+        transform: translateY(108vh) rotate(540deg);
+      }
+    }
+  
+    @media (min-width: 1050px) {
+      .workspace-grid { gap: 16px; }
+      .socials-sidebar { position: sticky; top: 8px; }
+    }
+    @media (max-height: 940px) {
+      .maze-stage { height: min(40vh, 400px); }
+      .artist-portrait-frame { width: 92px; height: 92px; }
+      .dock-header { font-size: 0.72rem; }
+      .cover-name { font-size: 0.58rem; }
+      .cover-year { font-size: 0.52rem; }
+    }
+    @media (max-width: 900px) {
+      body { height: auto; min-height: 100dvh; overflow-y: auto; overflow-x: hidden; }
+      .workspace-grid { max-width: 720px; grid-template-columns: 1fr; overflow: visible; }
+      .maze-stage { max-width: 100%; height: min(52vh, 440px); min-height: 320px; }
+      .socials-sidebar { width: 100%; }
+      .touch-controls { display: grid; }
+    }
+    @media (pointer: coarse) and (max-width: 1200px) {
+      .touch-controls { display: grid; }
+    }
+    @media (max-width: 520px) {
+      .maze-stage { border-width: 3px; border-radius: 15px; padding: 3px; min-height: 280px; }
+      .maze-stage canvas { border-radius: 9px; }
+      .strawberry-counter-pill { font-size: .83rem; }
+      .yt-player-drawer { flex-direction: column; align-items: stretch; }
+      .yt-embed-frame { width: 100%; height: 180px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Destellos animados de fondo -->
+  <div class="sparkles-bg" id="sparklesBg"></div>
+
+  <!-- Encabezado y HUD -->
+  <header>
+    <div class="brand-box">
+      <div class="mini-avatar-badge">
+        <img id="headerAvatarImg" src="cherry-icon.webp" alt="Ariabela Cherry Icon">
+      </div>
+      <div class="title-group">
+        <h1 class="sticker-title">ARIABELA</h1>
+        
+      </div>
+    </div>
+
+    <div class="hud-controls">
+      <!-- Contador de Fresitas que suma +1 cada vez que suena una canción -->
+      <div class="strawberry-counter-pill" id="strawberryPill" title="Fresitas ganadas poniendo canciones">
+        <div class="strawberry-icon-wrap" id="strawberryIconSlot">🍓</div>
+        <span>Fresitas: <strong id="strawberryCount">0</strong></span>
+      </div>
+
+      <div class="pill-counter" title="Portadas descubiertas">
+        <span>💿</span>
+        <span id="scoreCounter">0 / 7</span>
+      </div>
+      <button class="btn-pop secondary" id="btnMute" title="Silenciar o activar música">🔊 Audio</button>
+      <button class="btn-pop" id="btnNewMaze" title="Generar nuevo laberinto">🔄 Nuevo</button>
+    </div>
+  </header>
+
+  <!-- Cuadrícula principal: Laberinto Grande + Panel Lateral de Redes -->
+  <div class="workspace-grid">
+    <!-- Área principal del juego -->
+    <main>
+      <!-- Reproductor estilo Now Playing -->
+      <div class="now-playing-bar">
+        <div class="np-left">
+          <div class="np-cover-thumb" id="npCoverBox">🎵</div>
+          <div class="np-info">
+            <span class="np-tag" id="npStatusTag">EN VIVO • EXPLORA EL LABERINTO</span>
+            <span class="np-title" id="npSongTitle">Lleva a Ariabela hacia una portada ✨</span>
+          </div>
+        </div>
+        <div class="np-right">
+          <div class="eq-bars" id="eqBars">
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini Reproductor Oficial de YouTube -->
+      <div class="yt-player-drawer" id="ytPlayerDrawer">
+        <div class="yt-embed-frame">
+          <div id="ytPlayerMount" aria-label="Reproductor de música"></div>
+        </div>
+        <div class="yt-controls-panel">
+          <div class="yt-status-line" id="ytStatusText">🔊 Toca o muévete para activar audio oficial de YouTube</div>
+          <div class="yt-action-row">
+            <button class="btn-yt-mini" id="btnYtPlayPause" type="button">⏯️ Play / Pausa</button>
+            <button class="btn-yt-mini" id="btnYtUnmute" type="button">🔊 Volumen 100%</button>
+            <a class="btn-yt-mini yt-ext" id="btnYtOpenExt" href="https://www.youtube.com/watch?v=aHYvmY3nV5U" target="_blank" rel="noopener noreferrer">
+              ▶️ Abrir en YouTube
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Escenario del Laberinto -->
+      <div class="maze-stage">
+        <div class="song-popup-toast" id="songToast">
+          <span class="toast-badge">✨ SONANDO +1 🍓</span>
+          <span class="toast-text" id="toastSongName">PILATES (2025)</span>
+        </div>
+        <canvas id="mazeCanvas" width="481" height="367"></canvas>
+      </div>
+
+      <!-- Controles táctiles para móvil / mouse -->
+      <div class="touch-controls" aria-label="Controles de dirección">
+        <button class="dpad-btn dpad-up" data-dir="up" aria-label="Arriba">▲</button>
+        <button class="dpad-btn dpad-left" data-dir="left" aria-label="Izquierda">◀</button>
+        <button class="dpad-btn dpad-down" data-dir="down" aria-label="Abajo">▼</button>
+        <button class="dpad-btn dpad-right" data-dir="right" aria-label="Derecha">▶</button>
+      </div>
+    </main>
+
+    <!-- Panel Lateral Derecho con Redes Sociales Oficiales -->
+    <aside class="socials-sidebar" aria-label="Redes sociales de Ariabela">
+      <div class="artist-spotlight-card">
+        <div class="artist-portrait-frame">
+          <img id="sidebarAvatarImg" src="cherry-icon.webp" alt="Ariabela Cherry Icon">
+        </div>
+        <h3>@ARIA_BELA</h3>
+        <p>✨ Sigue a Ariabela en sus redes 😈</p>
+      </div>
+
+      <div class="socials-list">
+        <a class="social-link-btn social-spotify" href="https://open.spotify.com/intl-es/album/3MuMW080QRlLuVNwyNH8BA" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"></path></svg>
+          <span class="social-meta">
+            <span>Spotify</span>
+            <small>Escuchar Álbum</small>
+          </span>
+        </a>
+
+        <a class="social-link-btn social-instagram" href="https://www.instagram.com/aria_bela?igsh=N2NranprYjgyNHJw&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+          <span class="social-meta">
+            <span>Instagram</span>
+            <small>@aria_bela</small>
+          </span>
+        </a>
+
+        <a class="social-link-btn social-youtube" href="https://www.youtube.com/watch?v=aHYvmY3nV5U" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+          <span class="social-meta">
+            <span>YouTube</span>
+            <small>Videos Oficiales</small>
+          </span>
+        </a>
+
+        <a class="social-link-btn social-x" href="https://x.com/ariabela_?s=21" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+          <span class="social-meta">
+            <span>X (Twitter)</span>
+            <small>@ariabela_</small>
+          </span>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Galería inferior con las 7 portadas -->
+  <section class="discography-dock">
+    <div class="dock-header">
+      <span>💖 DISCOGRAFÍA DESBLOQUEABLE (Haz clic para volver a escuchar y sumar +1 🍓)</span>
+      <span id="dockHint">Usa flechas, WASD o desliza</span>
+    </div>
+    <div class="covers-grid" id="coversGrid"></div>
+  </section>
+
+  <!-- Modal de Bienvenida -->
+  <div class="modal-backdrop hidden" id="welcomeModal">
+    <div class="modal-card">
+      <div class="modal-avatar">
+        <img id="welcomeAvatarImg" src="ariabela-portrait.webp" alt="Ariabela">
+      </div>
+      <h2 class="sticker-title">ARIABELA MAZE</h2>
+      <p>
+        ¡Guía a <strong>Ariabela</strong> por el laberinto! Cada vez que alcance una de sus <strong>7 portadas oficiales</strong>, sonará su canción en vivo y sumarás <strong>+1 fresita</strong> en tu marcador superior. 😈🍓
+      </p>
+      <button class="btn-start-big" id="btnStartGame">¡EMPEZAR A CAMINAR! 💖</button>
+    </div>
+  </div>
+
+  <!-- Modal de Victoria -->
+  <div class="modal-backdrop hidden" id="victoryModal">
+    <div class="modal-card">
+      <div class="modal-avatar">
+        <img id="victoryAvatarImg" src="ariabela-portrait.webp" alt="Ariabela">
+      </div>
+      <h2 class="sticker-title">¡CHERRY ICON! 👑</h2>
+      <p>
+        ¡Increíble! Ariabela reunió sus <strong>7 canciones</strong> (<em>Pilates, Online, Gameboy, Wifey, 3.99, Pink Lemonade y Cherry Icon</em>). Puedes seguir caminando por las portadas para escucharlas y acumular más fresitas.
+      </p>
+      <button class="btn-start-big" id="btnPlayAgain">JUGAR OTRO LABERINTO ✨</button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. CATÁLOGO OFICIAL DE CANCIONES DE ARIABELA (2025 - 2026) Y PORTADAS YT
+     * ============================================================================
+     */
+    const SONGS = [
+      {
+        id: 'pilates',
+        title: 'PILATES',
+        year: '2025',
+        subtitle: 'Clean Girl Era',
+        icon: '🧘‍♀️',
+        ytId: 'aHYvmY3nV5U',
+        colors: ['#ff2e93', '#a5eef0'],
+        notes: [523.25, 659.25, 783.99, 1046.5]
+      },
+      {
+        id: 'online',
+        title: 'ONLINE',
+        year: '2025',
+        subtitle: '24/7 Discord',
+        icon: '💻',
+        ytId: 'G9YbYu37Gk0',
+        colors: ['#71dce0', '#ff5ca8'],
+        notes: [587.33, 739.99, 880.0, 1174.66]
+      },
+      {
+        id: 'gameboy',
+        title: 'GAMEBOY',
+        year: '2025',
+        subtitle: 'Pixelated Love',
+        icon: '👾',
+        ytId: 'OKkdlQMGB9E',
+        colors: ['#9b5de5', '#00f5d4'],
+        notes: [659.25, 783.99, 987.77, 1318.51]
+      },
+      {
+        id: 'wifey',
+        title: 'WIFEY',
+        year: '2025',
+        subtitle: 'Modo Wifey',
+        icon: '💍',
+        ytId: 'xejt490K8Fk',
+        colors: ['#ff8ec7', '#e60026'],
+        notes: [493.88, 622.25, 739.99, 987.77]
+      },
+      {
+        id: '399',
+        title: '3.99',
+        year: '2025',
+        subtitle: 'Bela Entertainment',
+        icon: '💎',
+        ytId: 'M_rQ78e0ObQ',
+        colors: ['#48c2c7', '#1f0915'],
+        notes: [440.0, 523.25, 659.25, 880.0]
+      },
+      {
+        id: 'pink_lemonade',
+        title: 'PINK LEMONADE',
+        year: '2026',
+        subtitle: 'Strawberry Pie',
+        icon: '🍋',
+        ytId: 'ZtF36u_mZyg',
+        colors: ['#ff69b4', '#ffe66d'],
+        notes: [554.37, 698.46, 830.61, 1108.73]
+      },
+      {
+        id: 'cherry_icon',
+        title: 'CHERRY ICON',
+        year: '2026',
+        subtitle: 'Wild-Cat Anthem',
+        icon: '🍒',
+        ytId: '4quidB5tGao',
+        colors: ['#e60026', '#ff2e93'],
+        notes: [587.33, 698.46, 880.0, 1174.66]
+      }
+    ];
+
+    const coverImages = {};
+    const fallbackCanvases = {};
+
+    function buildFallbackCoverCanvas(song) {
+      const c = document.createElement('canvas');
+      c.width = 160;
+      c.height = 160;
+      const g = c.getContext('2d');
+      const grad = g.createLinearGradient(0, 0, 160, 160);
+      grad.addColorStop(0, song.colors[0]);
+      grad.addColorStop(1, song.colors[1]);
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 160, 160);
+
+      g.fillStyle = 'rgba(255,255,255,0.22)';
+      g.beginPath();
+      g.arc(80, 80, 62, 0, Math.PI * 2);
+      g.fill();
+
+      g.font = '54px serif';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(song.icon, 80, 74);
+
+      g.fillStyle = '#fff';
+      g.strokeStyle = '#1f0915';
+      g.lineWidth = 4;
+      g.font = 'bold 18px Fredoka, sans-serif';
+      g.strokeText(song.title, 80, 132);
+      g.fillText(song.title, 80, 132);
+      return c;
+    }
+
+    function preloadYouTubeCovers() {
+      SONGS.forEach((song) => {
+        fallbackCanvases[song.id] = buildFallbackCoverCanvas(song);
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.dataset.loaded = 'false';
+        img.onload = () => {
+          img.dataset.loaded = 'true';
+        };
+        img.onerror = () => {
+          img.dataset.loaded = 'false';
+        };
+        img.src = `https://i.ytimg.com/vi/${song.ytId}/hqdefault.jpg`;
+        coverImages[song.id] = img;
+      });
+    }
+
+    function createCoverImgElement(song) {
+      const img = document.createElement('img');
+      img.alt = `${song.title} (${song.year})`;
+      img.src = `https://i.ytimg.com/vi/${song.ytId}/hqdefault.jpg`;
+      img.onerror = function () {
+        const fb = fallbackCanvases[song.id];
+        if (fb && this.parentElement) {
+          const clone = document.createElement('canvas');
+          clone.width = fb.width;
+          clone.height = fb.height;
+          clone.getContext('2d').drawImage(fb, 0, 0);
+          this.replaceWith(clone);
+        }
+      };
+      return img;
+    }
+
+    preloadYouTubeCovers();
+
+    /**
+     * ============================================================================
+     * 2. MOTOR DE YOUTUBE IFRAME PLAYER + EFECTOS DE SONIDO WEB AUDIO
+     * ============================================================================
+     */
+    let ytPlayer = null;
+    let ytReady = false;
+    let pendingSongToPlay = null;
+    let requestedSongId = null;
+    function setAudioStatus(message) {
+      const label = document.getElementById('ytStatusText');
+      if (label) label.textContent = message;
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player('ytPlayerMount', {
+        videoId: SONGS[0].ytId,
+        playerVars: {
+          autoplay: 0,
+          controls: 1,
+          modestbranding: 1,
+          rel: 0,
+          playsinline: 1,
+          origin: window.location.origin
+        },
+        events: {
+          onReady: () => {
+            ytReady = true;
+            if (pendingSongToPlay) {
+              soundEngine.playSong(pendingSongToPlay);
+              pendingSongToPlay = null;
+            }
+          },
+          onStateChange: (event) => {
+            const eq = document.getElementById('eqBars');
+            if (event.data === YT.PlayerState.PLAYING) {
+              eq.classList.add('playing');
+              setAudioStatus('🔊 Sonando: Ariabela – ' + (soundEngine.currentSong?.title || 'canción'));
+            } else {
+              eq.classList.remove('playing');
+              if (event.data === YT.PlayerState.PAUSED) setAudioStatus('⏸️ Canción en pausa');
+              if (event.data === YT.PlayerState.ENDED) setAudioStatus('✅ Canción terminada');
+            }
+          },
+          onError: (event) => {
+            document.getElementById('eqBars').classList.remove('playing');
+            const codes = {2:'ID de video incorrecto',5:'problema de reproducción HTML5',100:'video no disponible',101:'video sin permiso para incrustar',150:'video sin permiso para incrustar',153:'YouTube exige origen HTTP y referer'};
+            const reason = codes[event.data] || `código ${event.data}`;
+            setAudioStatus(`⚠️ YouTube: ${reason}. Pulsa «Abrir en YouTube».`);
+          }
+        }
+      });
+    };
+
+    (function loadYouTubeIframeAPI() {
+      if (!window.YT) {
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+      }
+    })();
+
+    const soundEngine = {
+      audioCtx: null,
+      muted: false,
+      synthTimer: null,
+      currentSong: null,
+
+      initFx() {
+        if (!this.audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            this.audioCtx = new AudioContextClass();
+          }
+        }
+        if (this.audioCtx && this.audioCtx.state === 'suspended') {
+          this.audioCtx.resume().catch(() => {});
+        }
+      },
+
+      playTone(freq, duration = 0.14, type = 'sine', volume = 0.08) {
+        if (this.muted) return;
+        this.initFx();
+        if (!this.audioCtx) return;
+
+        try {
+          const now = this.audioCtx.currentTime;
+          const osc = this.audioCtx.createOscillator();
+          const gain = this.audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(volume, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+          osc.connect(gain);
+          gain.connect(this.audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + duration);
+        } catch (e) {}
+      },
+
+      playStepSound() {
+        this.playTone(420 + Math.random() * 60, 0.055, 'triangle', 0.04);
+      },
+
+      playSparkleChime() {
+        const notes = [659.25, 880, 1174.66, 1567.98];
+        notes.forEach((n, idx) => {
+          setTimeout(() => this.playTone(n, 0.18, 'sine', 0.09), idx * 55);
+        });
+      },
+
+      startSynthFallbackLoop(song) {
+        this.stopSynthFallback();
+        let step = 0;
+        this.synthTimer = setInterval(() => {
+          if (this.muted) return;
+          if (ytReady && ytPlayer && typeof ytPlayer.getPlayerState === 'function') {
+            if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) return;
+          }
+          const note = song.notes[step % song.notes.length];
+          this.playTone(note, 0.22, 'triangle', 0.05);
+          step++;
+        }, 340);
+      },
+
+      stopSynthFallback() {
+        if (this.synthTimer) {
+          clearInterval(this.synthTimer);
+          this.synthTimer = null;
+        }
+      },
+
+      playSong(song) {
+        this.currentSong = song;
+        this.initFx();
+        updateNowPlayingUI(song);
+
+        const extBtn = document.getElementById('btnYtOpenExt');
+        if (extBtn) {
+          extBtn.href = `https://www.youtube.com/watch?v=${song.ytId}`;
+        }
+        const statusEl = document.getElementById('ytStatusText');
+        if (statusEl) {
+          statusEl.textContent = `⏳ Cargando: Ariabela - ${song.title} (${song.year})`;
+        }
+
+        // No simular audio ni indicar «sonando» antes de que YouTube lo confirme.
+        this.stopSynthFallback();
+        document.getElementById('eqBars').classList.remove('playing');
+
+        if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+          try {
+            if (!this.muted) {
+              ytPlayer.unMute();
+              ytPlayer.setVolume(100);
+            }
+            ytPlayer.loadVideoById({ videoId: song.ytId, startSeconds: 20 });
+            ytPlayer.playVideo();
+          } catch (e) {}
+        } else {
+          pendingSongToPlay = song;
+          setAudioStatus('⏳ Cargando reproductor YouTube… Si no inicia, abre el video en YouTube.');
+        }
+      },
+
+      togglePlayPause() {
+        this.initFx();
+        if (ytReady && ytPlayer && typeof ytPlayer.getPlayerState === 'function') {
+          const state = ytPlayer.getPlayerState();
+          if (state === YT.PlayerState.PLAYING) {
+            ytPlayer.pauseVideo();
+          } else {
+            ytPlayer.playVideo();
+          }
+        }
+      },
+
+      ensureUnmuted() {
+        this.muted = false;
+        this.initFx();
+        const muteBtn = document.getElementById('btnMute');
+        if (muteBtn) muteBtn.textContent = '🔊 Audio';
+        if (ytReady && ytPlayer && typeof ytPlayer.unMute === 'function') {
+          ytPlayer.unMute();
+          ytPlayer.setVolume(100);
+          if (this.currentSong) ytPlayer.playVideo();
+        }
+      },
+
+      toggleMute() {
+        this.muted = !this.muted;
+        const muteBtn = document.getElementById('btnMute');
+        if (muteBtn) {
+          muteBtn.textContent = this.muted ? '🔇 Silencio' : '🔊 Audio';
+        }
+        if (ytReady && ytPlayer) {
+          if (this.muted) {
+            ytPlayer.mute();
+            document.getElementById('eqBars').classList.remove('playing');
+          } else {
+            ytPlayer.unMute();
+            ytPlayer.setVolume(100);
+            if (this.currentSong) {
+              ytPlayer.playVideo();
+            }
+          }
+        }
+      },
+
+      stopAll() {
+        this.stopSynthFallback();
+        this.currentSong = null;
+        document.getElementById('eqBars').classList.remove('playing');
+        if (ytReady && ytPlayer && typeof ytPlayer.stopVideo === 'function') {
+          try {
+            ytPlayer.stopVideo();
+          } catch (e) {}
+        }
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 4. PROCESADOR DE SPRITES PIXEL-ART (ariabela-sprites.webp) Y FRESITA (fresita-diablita.webp)
+     * ============================================================================
+     */
+    const GRID_COLS = 17; // Laberinto más amplio y panorámico
+    const GRID_ROWS = 13;
+    let mazeGrid = [];    // 1 = pared, 0 = camino
+    let collectibles = []; // { songIndex, r, c, collected }
+    let player = {
+      r: 1,
+      c: 1,
+      visualX: 1,
+      visualY: 1,
+      facing: 'right',   // 'left' | 'right' | 'front'
+      isWalking: false,
+      celebrateUntil: 0,
+      animFrame: 0
+    };
+    let unlockedSet = new Set();
+    let activeSongId = null;
+    let strawberryTotal = Number(localStorage.getItem('ariabela_fresitas_v2') || 0) || 0;
+
+    const canvas = document.getElementById('mazeCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // Almacén de cuadros recortados y sin fondo (chroma-key verde/azul eliminado)
+    const spriteBank = {
+      loaded: false,
+      walkRight: [], // Fila 0: 4 frames caminando
+      idleFront: [], // Fila 1: 4 frames de frente
+      celebrate: []  // Fila 2: 4 frames saludando / celebrando
+    };
+
+    // Procesa la hoja de sprites ariabela-sprites.webp (4x4) eliminando fondos verde y azul chroma
+    function initAriabelaSpriteSheet() {
+      const sheetImg = new Image();
+      sheetImg.src = 'ariabela-sprites.webp';
+      sheetImg.onload = () => {
+        const cols = 4;
+        const rows = 4;
+        const fw = Math.floor(sheetImg.naturalWidth / cols);
+        const fh = Math.floor(sheetImg.naturalHeight / rows);
+
+        function extractCleanFrame(row, col) {
+          const fc = document.createElement('canvas');
+          fc.width = fw;
+          fc.height = fh;
+          const fctx = fc.getContext('2d');
+          fctx.drawImage(sheetImg, col * fw, row * fh, fw, fh, 0, 0, fw, fh);
+
+          const imgData = fctx.getImageData(0, 0, fw, fh);
+          const data = imgData.data;
+
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i];
+            const g = data[i + 1];
+            const b = data[i + 2];
+
+            // Detección de verde chroma-key (#00c83c / #00ff00)
+            const isChromaGreen = g > 115 && g > r * 1.38 && g > b * 1.38;
+            // Detección de azul chroma-key (#0055ff / #0044ee)
+            const isChromaBlue = b > 125 && b > r * 1.45 && b > g * 1.25;
+            // Detección de turquesa oscuro de fondo en la celda derecha de fila 3
+            const isTealBackdrop = g > 110 && b > 115 && r < 45 && Math.abs(g - b) < 40;
+
+            if (isChromaGreen || isChromaBlue || isTealBackdrop) {
+              data[i + 3] = 0;
+            }
+          }
+
+          fctx.putImageData(imgData, 0, 0);
+          return fc;
+        }
+
+        for (let c = 0; c < 4; c++) {
+          spriteBank.walkRight.push(extractCleanFrame(0, c));
+          spriteBank.idleFront.push(extractCleanFrame(1, c));
+          spriteBank.celebrate.push(extractCleanFrame(2, c));
+        }
+        spriteBank.loaded = true;
+        applySpriteAvatars();
+      };
+      sheetImg.onerror = () => {
+        setAudioStatus('⚠️ Falta ariabela-sprites.webp. Extrae TODO el ZIP en una carpeta.');
+      };
+    }
+
+    function makeSpriteAvatarDataURL(sourceCanvas, size = 160) {
+      const out = document.createElement('canvas');
+      out.width = size;
+      out.height = size;
+      const octx = out.getContext('2d');
+      octx.imageSmoothingEnabled = false;
+      const pad = size * 0.08;
+      const drawH = size - pad * 2;
+      const aspect = sourceCanvas.width / sourceCanvas.height;
+      const drawW = drawH * aspect;
+      octx.clearRect(0, 0, size, size);
+      octx.drawImage(sourceCanvas, (size - drawW) / 2, (size - drawH) / 2, drawW, drawH);
+      return out.toDataURL('image/png');
+    }
+
+    function applySpriteAvatars() {
+      if (!spriteBank.loaded || !spriteBank.idleFront[0]) return;
+      const avatarURL = makeSpriteAvatarDataURL(spriteBank.idleFront[0], 192);
+      ['welcomeAvatarImg', 'victoryAvatarImg'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.src = avatarURL;
+      });
+    }
+
+    // Procesa la fresita con cuernitos (fresita-diablita.webp) eliminando el fondo rosa pastel
+    function initStrawberryCounterIcon() {
+      const slot = document.getElementById('strawberryIconSlot');
+      const sbImg = new Image();
+      sbImg.src = 'fresita-diablita.webp';
+
+      sbImg.onload = () => {
+        const w = sbImg.naturalWidth;
+        const h = sbImg.naturalHeight;
+        // Recortamos la región central donde está la fresita con cuernitos
+        const cropX = Math.floor(w * 0.05);
+        const cropY = Math.floor(h * 0.25);
+        const cropW = Math.floor(w * 0.9);
+        const cropH = Math.floor(h * 0.56);
+
+        const c = document.createElement('canvas');
+        c.width = cropW;
+        c.height = cropH;
+        const cctx = c.getContext('2d');
+        cctx.drawImage(sbImg, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
+
+        const imgData = cctx.getImageData(0, 0, cropW, cropH);
+        const d = imgData.data;
+
+        // Eliminamos el fondo lila/rosa claro exterior manteniendo el contorno blanco/rojo de la fresa
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i];
+          const g = d[i + 1];
+          const b = d[i + 2];
+          // Fondo rosa/lila claro: R alto (>205), B alto (>195), G medio-alto (>145) y tintado magenta
+          const isPinkBg = r > 195 && b > 185 && g > 135 && (r - g) > 22 && (b - g) > 18;
+          if (isPinkBg) {
+            d[i + 3] = 0;
+          }
+        }
+        cctx.putImageData(imgData, 0, 0);
+        slot.innerHTML = '';
+        slot.appendChild(c);
+      };
+
+      sbImg.onerror = () => {
+        slot.textContent = '🍓';
+      };
+    }
+
+    initAriabelaSpriteSheet();
+    initStrawberryCounterIcon();
+
+    function addStrawberryPoint() {
+      strawberryTotal += 1;
+      localStorage.setItem('ariabela_fresitas_v2', String(strawberryTotal));
+      document.getElementById('strawberryCount').textContent = strawberryTotal;
+
+      const pill = document.getElementById('strawberryPill');
+      pill.classList.remove('bump');
+      void pill.offsetWidth;
+      pill.classList.add('bump');
+      setTimeout(() => pill.classList.remove('bump'), 280);
+
+      const badge = document.createElement('span');
+      badge.className = 'strawberry-plus-one';
+      badge.textContent = '+1 🍓';
+      pill.appendChild(badge);
+      setTimeout(() => badge.remove(), 980);
+    }
+
+    // Algoritmo Recursive Backtracker para generar laberinto grande (17x13)
+    function generateMazeData() {
+      mazeGrid = Array.from({ length: GRID_ROWS }, () => Array(GRID_COLS).fill(1));
+
+      function carve(r, c) {
+        mazeGrid[r][c] = 0;
+        const dirs = [
+          [-2, 0], [2, 0], [0, -2], [0, 2]
+        ].sort(() => Math.random() - 0.5);
+
+        for (const [dr, dc] of dirs) {
+          const nr = r + dr;
+          const nc = c + dc;
+          if (nr > 0 && nr < GRID_ROWS - 1 && nc > 0 && nc < GRID_COLS - 1 && mazeGrid[nr][nc] === 1) {
+            mazeGrid[r + dr / 2][c + dc / 2] = 0;
+            carve(nr, nc);
+          }
+        }
+      }
+
+      carve(1, 1);
+
+      // Abrir algunos atajos para que recorrer el laberinto grande sea súper ágil
+      for (let i = 0; i < 8; i++) {
+        const rr = 2 + Math.floor(Math.random() * (GRID_ROWS - 4));
+        const cc = 2 + Math.floor(Math.random() * (GRID_COLS - 4));
+        if (mazeGrid[rr][cc] === 1) {
+          const openNeighbors =
+            (mazeGrid[rr - 1][cc] === 0 ? 1 : 0) +
+            (mazeGrid[rr + 1][cc] === 0 ? 1 : 0) +
+            (mazeGrid[rr][cc - 1] === 0 ? 1 : 0) +
+            (mazeGrid[rr][cc + 1] === 0 ? 1 : 0);
+          if (openNeighbors === 2) mazeGrid[rr][cc] = 0;
+        }
+      }
+
+      // Colocar a Ariabela en (1, 1)
+      player.r = 1;
+      player.c = 1;
+      player.visualX = 1;
+      player.visualY = 1;
+      player.facing = 'front';
+      player.celebrateUntil = 0;
+
+      // Buscar celdas transitables lejos del inicio para colocar las 7 portadas
+      const candidates = [];
+      for (let r = 1; r < GRID_ROWS - 1; r++) {
+        for (let c = 1; c < GRID_COLS - 1; c++) {
+          if (mazeGrid[r][c] === 0 && !(r === 1 && c === 1)) {
+            const walls =
+              (mazeGrid[r - 1][c] === 1 ? 1 : 0) +
+              (mazeGrid[r + 1][c] === 1 ? 1 : 0) +
+              (mazeGrid[r][c - 1] === 1 ? 1 : 0) +
+              (mazeGrid[r][c + 1] === 1 ? 1 : 0);
+            const dist = Math.abs(r - 1) + Math.abs(c - 1);
+            candidates.push({ r, c, score: walls * 10 + dist + Math.random() * 5 });
+          }
+        }
+      }
+
+      candidates.sort((a, b) => b.score - a.score);
+
+      const chosen = [];
+      for (const cand of candidates) {
+        if (chosen.length >= SONGS.length) break;
+        const tooClose = chosen.some(p => Math.abs(p.r - cand.r) + Math.abs(p.c - cand.c) < 3);
+        if (!tooClose) chosen.push(cand);
+      }
+
+      for (const cand of candidates) {
+        if (chosen.length >= SONGS.length) break;
+        if (!chosen.includes(cand)) chosen.push(cand);
+      }
+
+      collectibles = SONGS.map((song, idx) => ({
+        songIndex: idx,
+        r: chosen[idx].r,
+        c: chosen[idx].c,
+        collected: false
+      }));
+
+      unlockedSet.clear();
+      activeSongId = null;
+      soundEngine.stopAll();
+      resetNowPlayingUI();
+      renderDiscographyDock();
+      updateScoreHUD();
+    }
+
+    /**
+     * ============================================================================
+     * 5. MOVIMIENTO DEL PERSONAJE Y DETECCIÓN DE PORTADAS
+     * ============================================================================
+     */
+    function movePlayer(dr, dc) {
+      if (dc < 0) player.facing = 'left';
+      else if (dc > 0) player.facing = 'right';
+      else player.facing = 'front';
+
+      const nr = player.r + dr;
+      const nc = player.c + dc;
+      if (nr < 0 || nr >= GRID_ROWS || nc < 0 || nc >= GRID_COLS) return;
+      if (mazeGrid[nr][nc] === 1) return;
+
+      player.r = nr;
+      player.c = nc;
+      soundEngine.playStepSound();
+
+      // Verificar si llegó a una portada
+      const hit = collectibles.find(item => item.r === nr && item.c === nc);
+      if (hit) {
+        const song = SONGS[hit.songIndex];
+        const isFirstTime = !hit.collected;
+        hit.collected = true;
+        unlockedSet.add(song.id);
+        activeSongId = song.id;
+        player.celebrateUntil = performance.now() + 2200;
+
+        // Cada vez que pone una canción suma +1 fresita arriba
+        addStrawberryPoint();
+
+        if (isFirstTime) {
+          soundEngine.playSparkleChime();
+          soundEngine.playSong(song);
+        } else {
+          soundEngine.playSong(song);
+        }
+
+        showSongToast(song);
+        updateScoreHUD();
+        renderDiscographyDock();
+
+        // Comprobar si reunió las 7 portadas
+        if (isFirstTime && unlockedSet.size === SONGS.length) {
+          setTimeout(() => {
+            launchHeartConfetti();
+            document.getElementById('victoryModal').classList.remove('hidden');
+          }, 950);
+        }
+      }
+    }
+
+    // Controles de Teclado
+    window.addEventListener('keydown', (e) => {
+      if (!document.getElementById('welcomeModal').classList.contains('hidden')) return;
+      const key = e.key.toLowerCase();
+      if (['arrowup', 'w'].includes(key)) { e.preventDefault(); movePlayer(-1, 0); }
+      else if (['arrowdown', 's'].includes(key)) { e.preventDefault(); movePlayer(1, 0); }
+      else if (['arrowleft', 'a'].includes(key)) { e.preventDefault(); movePlayer(0, -1); }
+      else if (['arrowright', 'd'].includes(key)) { e.preventDefault(); movePlayer(0, 1); }
+    });
+
+    // Botones táctiles D-Pad
+    document.querySelectorAll('.dpad-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dir = btn.dataset.dir;
+        if (dir === 'up') movePlayer(-1, 0);
+        if (dir === 'down') movePlayer(1, 0);
+        if (dir === 'left') movePlayer(0, -1);
+        if (dir === 'right') movePlayer(0, 1);
+      });
+    });
+
+    // Gestos Swipe en el canvas para móvil
+    let touchStartX = 0;
+    let touchStartY = 0;
+    canvas.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    canvas.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
+      if (Math.abs(dx) > Math.abs(dy)) {
+        movePlayer(0, dx > 0 ? 1 : -1);
+      } else {
+        movePlayer(dy > 0 ? 1 : -1, 0);
+      }
+    }, { passive: true });
+
+    /**
+     * ============================================================================
+     * 6. RENDERIZADO VISUAL DEL LABERINTO Y SPRITES DE ARIABELA (60 FPS)
+     * ============================================================================
+     */
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.floor(rect.width - 16);
+      const h = Math.floor(rect.height - 16);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    function drawGameLoop(timestamp) {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (width === 0 || height === 0) {
+        requestAnimationFrame(drawGameLoop);
+        return;
+      }
+
+      const cell = Math.min(width / GRID_COLS, height / GRID_ROWS);
+      ctx.clearRect(0, 0, width, height);
+      // Centrar el tablero en el espacio disponible.
+      const boardWidth = GRID_COLS * cell;
+      const boardHeight = GRID_ROWS * cell;
+      ctx.save();
+      ctx.translate(Math.floor((width - boardWidth) / 2), Math.floor((height - boardHeight) / 2));
+
+      // 1. Suelo con cuadrícula suave turquesa pastel y destellos
+      for (let r = 0; r < GRID_ROWS; r++) {
+        for (let c = 0; c < GRID_COLS; c++) {
+          if (mazeGrid[r][c] === 0) {
+            ctx.fillStyle = (r + c) % 2 === 0 ? 'rgba(255, 255, 255, 0.76)' : 'rgba(224, 251, 252, 0.76)';
+            ctx.fillRect(c * cell, r * cell, cell, cell);
+          }
+        }
+      }
+
+      // 2. Paredes estilo caramelo neón rosa/rojo con borde oscuro pop
+      for (let r = 0; r < GRID_ROWS; r++) {
+        for (let c = 0; c < GRID_COLS; c++) {
+          if (mazeGrid[r][c] === 1) {
+            const x = c * cell + 1.5;
+            const y = r * cell + 1.5;
+            const w = cell - 3;
+            const h = cell - 3;
+            const radius = Math.max(5, cell * 0.22);
+
+            const wallGrad = ctx.createLinearGradient(x, y, x + w, y + h);
+            wallGrad.addColorStop(0, '#ff4d9e');
+            wallGrad.addColorStop(1, '#d90429');
+
+            ctx.fillStyle = wallGrad;
+            roundRect(ctx, x, y, w, h, radius);
+            ctx.fill();
+
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#1f0915';
+            ctx.stroke();
+
+            // Brillo superior estilo gema
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.32)';
+            roundRect(ctx, x + 3, y + 3, w - 6, h * 0.28, radius * 0.5);
+            ctx.fill();
+          }
+        }
+      }
+
+      // 3. Dibujar las 7 portadas coleccionables flotando suavemente
+      const pulse = Math.sin(timestamp * 0.005);
+      collectibles.forEach((item, idx) => {
+        const song = SONGS[item.songIndex];
+        const cx = (item.c + 0.5) * cell;
+        const cy = (item.r + 0.5) * cell + Math.sin(timestamp * 0.004 + idx) * 2.5;
+        const artSize = cell * (item.collected ? 0.72 : 0.86 + pulse * 0.04);
+
+        ctx.save();
+        // Aura brillante bajo la portada
+        ctx.beginPath();
+        ctx.arc(cx, cy, artSize * 0.58, 0, Math.PI * 2);
+        ctx.fillStyle = item.collected
+          ? 'rgba(113, 220, 224, 0.38)'
+          : 'rgba(255, 46, 147, 0.38)';
+        ctx.fill();
+
+        // Marco de portada redondeado
+        const half = artSize / 2;
+        roundRect(ctx, cx - half, cy - half, artSize, artSize, 7);
+        ctx.clip();
+
+        const ytImg = coverImages[song.id];
+        if (ytImg && ytImg.dataset.loaded === 'true' && ytImg.complete && ytImg.naturalWidth > 0) {
+          const sw = ytImg.naturalHeight;
+          const sh = ytImg.naturalHeight;
+          const sx = (ytImg.naturalWidth - sw) / 2;
+          ctx.drawImage(ytImg, sx, 0, sw, sh, cx - half, cy - half, artSize, artSize);
+        } else {
+          ctx.drawImage(fallbackCanvases[song.id], cx - half, cy - half, artSize, artSize);
+        }
+        ctx.restore();
+
+        // Borde de la portada
+        ctx.save();
+        roundRect(ctx, cx - half, cy - half, artSize, artSize, 7);
+        ctx.lineWidth = item.collected ? 1.8 : 2.5;
+        ctx.strokeStyle = item.collected ? '#48c2c7' : '#1f0915';
+        ctx.stroke();
+
+        // Check rosa si ya fue desbloqueada
+        if (item.collected) {
+          ctx.fillStyle = '#ff2e93';
+          ctx.beginPath();
+          ctx.arc(cx + half - 2, cy - half + 2, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 8px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('✓', cx + half - 2, cy - half + 2);
+        }
+        ctx.restore();
+      });
+
+      // 4. Interpolación suave del movimiento de Ariabela
+      player.visualX += (player.c - player.visualX) * 0.28;
+      player.visualY += (player.r - player.visualY) * 0.28;
+      player.isWalking = Math.hypot(player.c - player.visualX, player.r - player.visualY) > 0.03;
+
+      const px = (player.visualX + 0.5) * cell;
+      const py = (player.visualY + 0.5) * cell;
+
+      drawAriabelaSpriteCharacter(ctx, px, py, cell, timestamp);
+      ctx.restore();
+
+      requestAnimationFrame(drawGameLoop);
+    }
+
+    // Dibuja el sprite pixel-art animado de Ariabela (ariabela-sprites.webp) sin fondo chroma
+    function drawAriabelaSpriteCharacter(ctx, x, y, cell, timestamp) {
+      ctx.save();
+
+      // Sombra suave bajo sus zapatillas rojas
+      ctx.beginPath();
+      ctx.ellipse(x, y + cell * 0.42, cell * 0.43, cell * 0.14, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(31, 9, 21, 0.28)';
+      ctx.fill();
+
+      if (spriteBank.loaded) {
+        let frameCanvas = spriteBank.idleFront[0];
+        let flipX = false;
+
+        if (timestamp < player.celebrateUntil) {
+          // Animación de celebración con brillos (fila 3 de la hoja de sprites)
+          const idx = Math.floor(timestamp / 170) % spriteBank.celebrate.length;
+          frameCanvas = spriteBank.celebrate[idx];
+        } else if (player.isWalking) {
+          // Animación de caminata (fila 1 de la hoja de sprites)
+          const idx = Math.floor(timestamp / 110) % spriteBank.walkRight.length;
+          frameCanvas = spriteBank.walkRight[idx];
+          if (player.facing === 'left') flipX = true;
+        } else {
+          // Pose de espera mirando al frente con parpadeo suave (fila 2)
+          const idleSeq = [0, 1, 2, 3, 2, 1];
+          const idx = idleSeq[Math.floor(timestamp / 360) % idleSeq.length];
+          frameCanvas = spriteBank.idleFront[idx];
+        }
+
+        const aspect = frameCanvas.width / frameCanvas.height;
+        const drawH = cell * 2.15;
+        const drawW = drawH * aspect;
+
+        // Halo y aro contrastado para distinguir el personaje del suelo/portadas.
+        ctx.beginPath();
+        ctx.arc(x, y + cell * 0.03, cell * 0.62, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, .75)';
+        ctx.fill();
+        ctx.strokeStyle = '#ff1493';
+        ctx.lineWidth = Math.max(2, cell * 0.095);
+        ctx.stroke();
+        ctx.translate(x, y - cell * 0.39);
+        ctx.imageSmoothingEnabled = false;
+        if (flipX) ctx.scale(-1, 1);
+        ctx.drawImage(frameCanvas, -drawW / 2, -drawH / 2, drawW, drawH);
+      } else {
+        // Mostrar personaje de respaldo y un aviso entendible si faltan los archivos.
+        ctx.fillStyle = '#fff';
+        ctx.strokeStyle = '#e60026';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(x, y, cell * 0.53, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = `${Math.max(15, cell * .73)}px sans-serif`;
+        ctx.fillText('👧', x, y);
+      }
+
+      ctx.restore();
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    /**
+     * ============================================================================
+     * 7. INTERFAZ DE USUARIO: GALERÍA INFERIOR, NOW PLAYING Y EFECTOS
+     * ============================================================================
+     */
+    function renderDiscographyDock() {
+      const grid = document.getElementById('coversGrid');
+      grid.innerHTML = '';
+
+      SONGS.forEach((song) => {
+        const isUnlocked = unlockedSet.has(song.id);
+        const isActive = activeSongId === song.id;
+
+        const card = document.createElement('div');
+        card.className = `cover-card ${isUnlocked ? 'unlocked' : 'locked'} ${isActive ? 'active-song' : ''}`;
+        card.title = isUnlocked
+          ? `Escuchar "${song.title}" (${song.year})`
+          : `Encuentra "${song.title}" en el laberinto`;
+
+        const artBox = document.createElement('div');
+        artBox.className = 'cover-art-box';
+
+        artBox.appendChild(createCoverImgElement(song));
+
+        const lockDiv = document.createElement('div');
+        lockDiv.className = 'lock-overlay';
+        lockDiv.textContent = '🔒';
+        artBox.appendChild(lockDiv);
+
+        const nameEl = document.createElement('div');
+        nameEl.className = 'cover-name';
+        nameEl.textContent = song.title;
+
+        const yearEl = document.createElement('div');
+        yearEl.className = 'cover-year';
+        yearEl.textContent = song.year;
+
+        card.appendChild(artBox);
+        card.appendChild(nameEl);
+        card.appendChild(yearEl);
+
+        card.addEventListener('click', () => {
+          if (!isUnlocked) {
+            showCustomMessage(`🔒 ¡Aún bloqueada! Guía a Ariabela hasta "${song.title}" en el laberinto.`);
+            return;
+          }
+          activeSongId = song.id;
+          player.celebrateUntil = performance.now() + 1800;
+          addStrawberryPoint();
+          soundEngine.playSong(song);
+          renderDiscographyDock();
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function updateNowPlayingUI(song) {
+      document.getElementById('npStatusTag').textContent = `💿 YOUTUBE OFICIAL • ${song.year}`;
+      document.getElementById('npSongTitle').textContent = `Ariabela – ${song.title} (${song.subtitle})`;
+      const thumbBox = document.getElementById('npCoverBox');
+      thumbBox.innerHTML = '';
+      thumbBox.appendChild(createCoverImgElement(song));
+    }
+
+    function resetNowPlayingUI() {
+      document.getElementById('npStatusTag').textContent = 'EN VIVO • EXPLORA EL LABERINTO';
+      document.getElementById('npSongTitle').textContent = 'Lleva a Ariabela hacia una portada ✨';
+      document.getElementById('npCoverBox').textContent = '🎵';
+      const ytStatus = document.getElementById('ytStatusText');
+      if (ytStatus) {
+        ytStatus.textContent = '🔊 Toca o muévete para activar audio oficial de YouTube';
+      }
+    }
+
+    function updateScoreHUD() {
+      document.getElementById('scoreCounter').textContent = `${unlockedSet.size} / ${SONGS.length}`;
+    }
+
+    let toastTimeout = null;
+    function showSongToast(song) {
+      const toast = document.getElementById('songToast');
+      document.getElementById('toastSongName').textContent = `${song.icon} ${song.title} (${song.year})`;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function showCustomMessage(msg) {
+      const toast = document.getElementById('songToast');
+      document.getElementById('toastSongName').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    // Controles del mini reproductor oficial de YouTube
+    document.getElementById('btnYtPlayPause').addEventListener('click', () => {
+      soundEngine.togglePlayPause();
+    });
+
+    document.getElementById('btnYtUnmute').addEventListener('click', () => {
+      soundEngine.ensureUnmuted();
+    });
+
+    // Generar destellos de fondo estilo portada
+    function createBackgroundSparkles() {
+      const container = document.getElementById('sparklesBg');
+      for (let i = 0; i < 22; i++) {
+        const sp = document.createElement('div');
+        sp.className = 'sparkle';
+        sp.style.left = `${Math.random() * 100}%`;
+        sp.style.top = `${Math.random() * 100}%`;
+        sp.style.animationDelay = `${Math.random() * 3.5}s`;
+        const scale = 0.6 + Math.random() * 1.1;
+        sp.style.transform = `scale(${scale})`;
+        container.appendChild(sp);
+      }
+    }
+
+    // Confeti de corazones y estrellas al completar las 7 canciones
+    function launchHeartConfetti() {
+      const emojis = ['💖', '😈', '✨', '🍒', '🍋', '💿', '👑'];
+      for (let i = 0; i < 42; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.textContent = emojis[i % emojis.length];
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.animationDuration = `${2.2 + Math.random() * 2}s`;
+        el.style.animationDelay = `${Math.random() * 0.8}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4500);
+      }
+    }
+
+    // Eventos de botones principales
+    document.getElementById('btnStartGame').addEventListener('click', () => {
+      soundEngine.initFx();
+      soundEngine.ensureUnmuted();
+      document.getElementById('welcomeModal').classList.add('hidden');
+      resizeCanvas();
+    });
+
+    document.getElementById('btnPlayAgain').addEventListener('click', () => {
+      document.getElementById('victoryModal').classList.add('hidden');
+      generateMazeData();
+    });
+
+    document.getElementById('btnNewMaze').addEventListener('click', () => {
+      generateMazeData();
+    });
+
+    document.getElementById('btnMute').addEventListener('click', () => {
+      soundEngine.toggleMute();
+    });
+
+    // Inicialización al cargar la página
+    window.onload = () => {
+      createBackgroundSparkles();
+      document.getElementById('strawberryCount').textContent = strawberryTotal;
+      generateMazeData();
+      resizeCanvas();
+      requestAnimationFrame(drawGameLoop);
+    };
+  </script>
+
+</body></html>

@@ -1,0 +1,22 @@
+ARIABELA MUSIC MAZE - CORREGIDO PARA WINDOWS
+===========================================
+
+1. Extrae TODO este ZIP en una carpeta (no abras index.html desde dentro del ZIP).
+2. Haz doble clic en INICIAR_JUEGO.bat.
+3. Abre http://localhost:8765/ en Chrome o Edge, si el navegador no se abre automáticamente.
+4. No cierres la ventana negra de Windows mientras estás jugando.
+5. Mueve a Ariabela con las flechas o WASD y llega a las portadas para cargar las canciones.
+
+PILATES: https://www.youtube.com/watch?v=aHYvmY3nV5U
+
+IMPORTANTE SOBRE EL AUDIO:
+- Las canciones se reproducen mediante el reproductor oficial de YouTube y necesitan conexión a Internet.
+- YouTube puede bloquear algunos videos incrustados por permisos o restricciones de origen. En ese caso,
+  usa 'Abrir en YouTube' en el propio juego. No es posible obligar al video a sonar embebido si YouTube lo impide.
+- Para oír la canción, asegúrate de que el navegador no tenga silenciado el sitio ni la pestaña.
+
+IMPORTANTE SOBRE EL SPRITE:
+- Conserva ariabela-sprites.webp en la misma carpeta de index.html.
+- El personaje se ve más grande y sobre un aro rosa/blanco.
+
+Versión V5: eliminado el botón ZIP y reproducción de cada tema desde el segundo 20.

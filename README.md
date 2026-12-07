@@ -1,5 +1,5 @@
 # Ariabela Music Maze 🍓
 
-Juego musical de Ariabela, con laberinto interactivo y discografía.
+Juego musical interactivo de Ariabela.
 
-Para jugar, abre `index.html` desde GitHub Pages.
+Para jugar, visita GitHub Pages cuando esté activado en Settings → Pages.
